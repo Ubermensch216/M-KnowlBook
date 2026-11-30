@@ -1,0 +1,7 @@
+raw: hit@1 3/80 hit@5 14/80 hit@10 34/80 MRR 0.136  (chance hit@5 5.1)
+principle few-shot: hit@1 10/80 hit@5 27/80 hit@10 46/80 MRR 0.248  (chance hit@5 5.1)
+  queries 5 rows 79
+  queries 10 rows 162
+  queries 15 rows 253
+  queries 20 rows 344
+  queries 25 rows 430
