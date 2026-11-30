@@ -5,3 +5,16 @@ principle few-shot: hit@1 10/80 hit@5 27/80 hit@10 46/80 MRR 0.248  (chance hit@
   queries 15 rows 253
   queries 20 rows 344
   queries 25 rows 430
+  queries 30 rows 518
+  queries 35 rows 597
+  queries 40 rows 685
+
+[k=5 (primary)] judged 365 (avg 9.1/card), sec/pair median 7.2
+  reach 16/40  (chance 4.6)   base precision 0.044
+  kept 96, true 7: precision 0.073, LIFT 1.66 (95% 0.76~2.54) -> gate 3.0 FAIL
+  retained 7/16; false keep 89/349 = 0.26; AUC inside candidates 0.605 (95% 0.47~0.74); vs random pair x5.8
+
+[k=10] judged 685 (avg 17.1/card), sec/pair median 7.1
+  reach 29/40  (chance 8.7)   base precision 0.042
+  kept 160, true 14: precision 0.087, LIFT 2.07 (95% 1.33~2.85) -> gate 3.0 FAIL
+  retained 14/29; false keep 146/656 = 0.22; AUC inside candidates 0.646 (95% 0.55~0.74); vs random pair x6.9

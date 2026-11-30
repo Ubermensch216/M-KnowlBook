@@ -1,0 +1,5 @@
+claim~B (baseline): conflict in top5 6/20 (chance 1.7; support in top5 counted separately)  conflict above same-topic support 5/20 = 25% (95% 10%~45%)
+limits~B (plan 4.5): conflict in top5 13/20 (chance 1.7; support in top5 counted separately)  conflict above same-topic support 16/20 = 80% (95% 60%~95%)
+LLM conflict vs support AUC 0.902 95% [0.81, 1.0] 
+ conflict [9, 0, 10, 10, 10, 10, 8, 9, 9, 0, 9, 8, 10, 8, 9, 10, 10, 9, 0, 8] 
+ support  [0, 0, 0, 2, 0, 0, 0, 2, 3, 0, 2, 0, 5, 0, 2, 0, 0, 0, 0, 0]
