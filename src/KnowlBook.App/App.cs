@@ -73,7 +73,7 @@ internal sealed class MainWindow : Window
         };
         var labels = new (string Key, string Label)[]
         {
-            ("today", "오늘"), ("library", "서재"), ("inbox", "담기함"), ("cards", "카드"), ("map", "지도"),
+            ("today", "오늘"), ("library", "나의 서재"), ("inbox", "담기함"), ("cards", "카드"), ("map", "지도"),
             ("questions", "화두"), ("mybook", "나의 책"), ("metrics", "지표"), ("settings", "설정"),
         };
         foreach (var (key, label) in labels)
@@ -82,6 +82,13 @@ internal sealed class MainWindow : Window
             {
                 Content = label, Tag = key, FontSize = 15, Padding = new Thickness(18, 9, 18, 9), HorizontalContentAlignment = HorizontalAlignment.Left,
                 Background = Brushes.Transparent, BorderThickness = new Thickness(0), Cursor = Cursors.Hand,
+                ToolTip = key switch
+                {
+                    "library" => "책장: 읽고 있는 책 · 읽은 책 · 읽고 싶은 책",
+                    "inbox" => "책에서 옮겨 적은 발췌·생각 중 아직 지식 카드로 만들지 않은 조각",
+                    "cards" => "내 말로 쓴 지식 카드",
+                    _ => null,
+                },
             };
             b.Click += (_, _) => Go(key);
             _nav.Children.Add(b);

@@ -14,7 +14,8 @@ public sealed class Db : IDisposable
     /// <summary>User tables and their columns (besides <c>id</c>). Order matters only for readability.</summary>
     public static readonly IReadOnlyDictionary<string, string[]> Tables = new Dictionary<string, string[]>
     {
-        ["books"] = ["isbn13", "title", "authors", "publisher", "pub_date", "category", "status", "started_on", "finished_on", "changed_mind", "graduated_at", "created_at", "updated_at", "deleted_at"],
+        ["books"] = ["isbn13", "title", "authors", "publisher", "pub_date", "category", "status", "started_on", "finished_on", "changed_mind", "graduated_at", "created_at", "updated_at", "deleted_at",
+                      "translators", "description", "cover_path", "cover_url"],
         ["excerpts"] = ["book_id", "text", "page", "chapter", "source", "created_at", "updated_at", "archived_at", "deleted_at"],
         ["thoughts"] = ["book_id", "excerpt_id", "kind", "text", "page", "created_at", "updated_at", "archived_at", "deleted_at"],
         ["cards"] = ["kind", "claim", "body", "principle", "principle_draft", "limits", "relation_to_me", "created_at", "updated_at", "archived_at", "deleted_at"],

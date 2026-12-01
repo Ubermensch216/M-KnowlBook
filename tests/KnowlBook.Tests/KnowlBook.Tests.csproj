@@ -6,5 +6,5 @@
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
   </ItemGroup>
   <ItemGroup><Using Include="Xunit" /></ItemGroup>
-  <ItemGroup><ProjectReference Include="..\..\src\KnowlBook.Ai\KnowlBook.Ai.csproj" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="..\..\src\KnowlBook.Ai\KnowlBook.Ai.csproj" /><ProjectReference Include="..\..\src\KnowlBook.Books\KnowlBook.Books.csproj" /></ItemGroup>
 </Project>

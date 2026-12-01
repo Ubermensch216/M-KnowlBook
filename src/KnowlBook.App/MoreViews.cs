@@ -348,6 +348,41 @@ internal sealed class SettingsView(AppHost host, MainWindow main)
         p.Children.Add(result);
         p.Children.Add(Ui.Note($"AI 준비 대기열: {host.Worker.Pending}건 (새 카드·고친 카드의 임베딩과 원리 초안)"));
 
+        p.Children.Add(Ui.H2("도서 검색"));
+        p.Children.Add(Ui.Note("책을 등록할 때 제목으로 찾아 표지와 정보를 한 번에 불러옵니다. 보내지는 것은 검색어뿐입니다. 키는 이 Windows 계정에서만 풀리게 암호화해 저장합니다."));
+        p.Children.Add(Ui.Note("카카오: developers.kakao.com에서 앱을 만들고 [REST API 키]. 네이버: developers.naver.com에서 애플리케이션 등록 후 [검색] API의 Client ID·Secret. Google Books는 키 없이도 되지만 자주 한도에 걸립니다."));
+        var provider = Ui.Combo(BookSearchSettings.Providers, x => x.Label, BookSearchSettings.Providers.First(x => x.Key == BookSearchSettings.Provider(host)));
+        PasswordBox Pw(string key) => new() { Password = BookSearchSettings.Secret(host, key), FontSize = 13.5, Margin = new Thickness(0, 2, 0, 6), Width = 420, HorizontalAlignment = HorizontalAlignment.Left };
+        var kakao = Pw("books.kakao_key"); var naverId = Pw("books.naver_id"); var naverSecret = Pw("books.naver_secret"); var google = Pw("books.google_key");
+        var bookResult = Ui.Note("");
+        p.Children.Add(Ui.Labeled("쓸 서비스", provider));
+        p.Children.Add(Ui.Labeled("카카오 REST API 키", kakao));
+        p.Children.Add(Ui.Labeled("네이버 Client ID", naverId));
+        p.Children.Add(Ui.Labeled("네이버 Client Secret", naverSecret));
+        p.Children.Add(Ui.Labeled("Google Books API 키 (선택)", google));
+        void SaveBooks()
+        {
+            host.Db.SetMeta("books.provider", Ui.Picked<(string Key, string Label)>(provider).Key);
+            BookSearchSettings.SetSecret(host, "books.kakao_key", kakao.Password);
+            BookSearchSettings.SetSecret(host, "books.naver_id", naverId.Password);
+            BookSearchSettings.SetSecret(host, "books.naver_secret", naverSecret.Password);
+            BookSearchSettings.SetSecret(host, "books.google_key", google.Password);
+        }
+        p.Children.Add(Ui.Row(Ui.Btn("저장", () => { SaveBooks(); bookResult.Text = "저장했습니다. " + BookSearchSettings.Describe(host); }, true),
+            Ui.BtnAsync("시험 검색 (\"어텐션\")", async () =>
+            {
+                SaveBooks();
+                var search = BookSearchSettings.Create(host);
+                try
+                {
+                    var hits = await search.SearchAsync("어텐션", CancellationToken.None);
+                    bookResult.Text = $"{search.Name}: {hits.Count}권 — " + string.Join(" / ", hits.Take(3).Select(h => h.Title + (h.CoverUrl.Length > 0 ? " (표지 있음)" : "")));
+                }
+                catch (Books.BookSearchException ex) { bookResult.Text = ex.Message; }
+                finally { (search as IDisposable)?.Dispose(); }
+            })));
+        p.Children.Add(bookResult);
+
         p.Children.Add(Ui.H2("자료"));
         p.Children.Add(Ui.T("자료 폴더: " + host.Home, 13.5));
         p.Children.Add(Ui.Note("원본은 SQLite(knowlbook.db)이고, 읽을 수 있는 Markdown 사본이 markdown 폴더에 자동으로 만들어집니다. 사본만으로도 내용을 되살릴 수 있습니다."));
@@ -400,7 +435,7 @@ internal sealed class SettingsView(AppHost host, MainWindow main)
         p.Children.Add(Ui.T("등록 화면: Enter 다음 조각 · Shift+Enter 줄바꿈 · Ctrl+Enter 이 조각을 카드로", 13.5));
 
         p.Children.Add(Ui.H2("개인정보"));
-        p.Children.Add(Ui.Note("계정·서버·사용 기록 수집이 없습니다. 외부 AI로 보내는 기능도 없습니다. 모든 자료는 이 PC의 자료 폴더에만 있습니다."));
+        p.Children.Add(Ui.Note("계정·서버·사용 기록 수집이 없습니다. 외부 AI로 보내는 기능도 없습니다. 모든 자료는 이 PC의 자료 폴더에만 있습니다. 밖으로 나가는 것은 도서 검색어와 표지 그림 요청뿐입니다."));
         p.Children.Add(Ui.Note($"버전 {typeof(SettingsView).Assembly.GetName().Version} · 기기 {host.Db.DeviceId[..8]}"));
         return Ui.Scroll(p);
     }

@@ -16,6 +16,8 @@ public static class SampleLibrary
             string forest = s.AddBook("(예제) 불과 숲의 생태학", "예제 저자 가", BookStatus.Done);
             string bank = s.AddBook("(예제) 위기의 금융사", "예제 저자 나", BookStatus.Reading);
             string habit = s.AddBook("(예제) 작은 습관의 과학", "예제 저자 다", BookStatus.Reading);
+            s.AddBook("(예제) 느린 생각의 기술", "예제 저자 라", BookStatus.Want);
+            s.AddBook("(예제) 도시는 왜 붐비는가", "예제 저자 마", BookStatus.Want);
 
             var f = s.SavePieces(forest, EntryParser.Parse([
                 "> 작은 산불을 모두 막은 숲에는 마른 덤불이 쌓여, 결국 한 번의 큰불에 모두 탄다. p.41",

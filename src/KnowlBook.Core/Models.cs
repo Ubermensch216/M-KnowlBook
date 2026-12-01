@@ -75,6 +75,12 @@ public sealed record Book(string Id, string Title, string Authors, string Status
 {
     public string Isbn13 { get; init; } = "";
     public string Publisher { get; init; } = "";
+    public string Translators { get; init; } = "";
+    public string PubDate { get; init; } = "";
+    public string Description { get; init; } = "";
+    /// <summary>Relative to the data folder ("covers/ID.jpg"); empty when there is no picture.</summary>
+    public string CoverPath { get; init; } = "";
+    public string StartedOn { get; init; } = "";
 }
 
 public sealed record Excerpt(string Id, string? BookId, string Text, string Page, string Source, string CreatedAt);

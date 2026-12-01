@@ -4,6 +4,7 @@
     <Project Path="src/KnowlBook.Data/KnowlBook.Data.csproj" />
     <Project Path="src/KnowlBook.Ai/KnowlBook.Ai.csproj" />
     <Project Path="src/KnowlBook.App/KnowlBook.App.csproj" />
+    <Project Path="src/KnowlBook.Books/KnowlBook.Books.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/KnowlBook.Tests/KnowlBook.Tests.csproj" />

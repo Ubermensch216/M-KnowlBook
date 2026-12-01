@@ -16,26 +16,40 @@ public sealed class Store(Db db)
 
     // ───────────────────────── books
 
-    public string AddBook(string title, string authors = "", string status = BookStatus.Reading, string isbn13 = "", string publisher = "")
+    public string AddBook(string title, string authors = "", string status = BookStatus.Reading, string isbn13 = "", string publisher = "",
+        string translators = "", string pubDate = "", string description = "", string coverUrl = "")
     {
         if (string.IsNullOrWhiteSpace(title)) throw new RuleException("책 제목을 쓰세요.");
+        if (!BookStatus.All.Contains(status)) throw new RuleException("책 상태가 올바르지 않습니다.");
         string id = Ids.New();
         Db.Upsert("books", id, ("title", title.Trim()), ("authors", authors.Trim()), ("status", status), ("isbn13", isbn13.Trim()),
-            ("publisher", publisher.Trim()), ("started_on", status == BookStatus.Reading ? Now[..10] : null), ("changed_mind", ""), ("created_at", Now), ("updated_at", Now));
+            ("publisher", publisher.Trim()), ("translators", translators.Trim()), ("pub_date", pubDate.Trim()), ("description", description.Trim()),
+            ("cover_url", coverUrl.Trim()), ("cover_path", ""), ("started_on", status == BookStatus.Reading ? Now[..10] : null),
+            ("finished_on", status == BookStatus.Done ? Now[..10] : null), ("changed_mind", ""), ("created_at", Now), ("updated_at", Now));
         return id;
     }
+
+    /// <summary>A book with the same ISBN already on the shelves (deleted ones excluded).</summary>
+    public Book? BookByIsbn(string isbn13) => isbn13.Trim().Length == 0 ? null
+        : Db.Rows("SELECT * FROM books WHERE isbn13=$0 AND deleted_at IS NULL", isbn13.Trim()).Select(ToBook).FirstOrDefault();
+
+    public void DeleteBook(string id) => Db.SoftDelete("books", id);
 
     public void UpdateBook(string id, params (string Field, object? Value)[] fields)
     {
         var f = fields.ToDictionary(x => x.Field, x => x.Value);
         if (f.TryGetValue("status", out var st) && Equals(st, BookStatus.Done) && Book(id)?.FinishedOn is null) f["finished_on"] = Now[..10];
+        if (f.TryGetValue("status", out st) && Equals(st, BookStatus.Reading) && string.IsNullOrEmpty(Book(id)?.StartedOn)) f["started_on"] = Now[..10];
         f["updated_at"] = Now;
         Db.Upsert("books", id, f);
     }
 
     private static Book ToBook(Dictionary<string, object?> r) =>
         new(S(r["id"]), S(r["title"]), S(r["authors"]), S(r["status"]), N(r["finished_on"]), S(r["changed_mind"]), N(r["graduated_at"]), S(r["created_at"]))
-        { Isbn13 = S(r["isbn13"]), Publisher = S(r["publisher"]) };
+        {
+            Isbn13 = S(r["isbn13"]), Publisher = S(r["publisher"]), Translators = S(r["translators"]), PubDate = S(r["pub_date"]),
+            Description = S(r["description"]), CoverPath = S(r["cover_path"]), StartedOn = S(r["started_on"]),
+        };
 
     public List<Book> Books() => Db.Rows("SELECT * FROM books WHERE deleted_at IS NULL ORDER BY created_at DESC").Select(ToBook).ToList();
     public Book? Book(string id) => Db.Rows("SELECT * FROM books WHERE id=$0", id).Select(ToBook).FirstOrDefault();

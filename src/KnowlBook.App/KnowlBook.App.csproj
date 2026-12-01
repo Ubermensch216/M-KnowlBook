@@ -5,5 +5,8 @@
     <UseWPF>true</UseWPF>
     <AssemblyName>KnowlBook</AssemblyName>
   </PropertyGroup>
-  <ItemGroup><ProjectReference Include="..\KnowlBook.Ai\KnowlBook.Ai.csproj" /></ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\KnowlBook.Ai\KnowlBook.Ai.csproj" />
+    <ProjectReference Include="..\KnowlBook.Books\KnowlBook.Books.csproj" />
+  </ItemGroup>
 </Project>
