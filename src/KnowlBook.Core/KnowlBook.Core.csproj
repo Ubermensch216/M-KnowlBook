@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- the engines' similarity loop is the hot path: optimized in Debug too, so timing tests measure what users get -->
+    <Optimize>true</Optimize>
+  </PropertyGroup>
+</Project>
